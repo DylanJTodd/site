@@ -9,46 +9,76 @@
 <meta property="og:description" content="At Plato I led a QA team and built the pipeline behind 200+ web app replicas used to test AI agents.">
 <meta name="theme-color" content="#fdf6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#170b14" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="src/portfolioIcon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="src/portfolioIcon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400..500&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<script>(function(){var m=null;try{m=localStorage.getItem('mode')}catch(e){}if(m!=='light'&&m!=='dark'){m=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-mode',m)})();</script>
 <style>
 :root{
-  color-scheme:light dark;
-  --bg:light-dark(#fdf6f7,#170b14);
-  --bg2:light-dark(#fbecf1,#251223);
-  --proj:light-dark(#fffafb,#1d0e1a);
-  --ink:light-dark(#2a1626,#f7e1ea);
-  --muted:light-dark(#6e4c61,#c7a3b6);
-  --line:light-dark(#efd9e2,#3f2439);
-  --accent:light-dark(#b0103c,#ff8fb2);
-  --accent-ink:light-dark(#fff,#1d0b16);
-  --chip:light-dark(#fbe6ee,#3a1a33);
-  --card:light-dark(#fff,#241222);
-  --shadow:light-dark(rgba(90,20,60,.10),rgba(0,0,0,.45));
-  --sun1:light-dark(#ffd9e6,#3b2240);
-  --sun2:light-dark(#ffeef3,#2a1730);
-  --ring:light-dark(#f6b6cd,#6c3a5d);
-  --bough:light-dark(#3a1d31,#d7a9c0);
-  --far:light-dark(#f8d3e1,#5b2f4d);
-  --mid:light-dark(#f6b3cb,#c97a9d);
-  --near:light-dark(#f08db2,#f4a7c4);
-  --heart:light-dark(#b0103c,#ffe1ea);
-  --band:light-dark(#f4a7c4,#33182f);
-  --band-card:light-dark(#fbe1ea,#24101f);
-  --band-ink:light-dark(#2a1626,#f7e1ea);
-  --band-muted:light-dark(#57304a,#d2abbf);
-  --band-accent:light-dark(#7d0a2c,#ff8fb2);
-  --foot:light-dark(#2a1626,#2a1226);
-  --foot-ink:light-dark(#fbe3ec,#f7e1ea);
-  --foot-muted:light-dark(#d7b2c3,#c39fb3);
-  --foot-accent:light-dark(#ff9cbc,#ff8fb2);
+  color-scheme:light;
+  --bg:#fdf6f7;
+  --bg2:#fbecf1;
+  --proj:#fffafb;
+  --ink:#2a1626;
+  --muted:#6e4c61;
+  --line:#efd9e2;
+  --accent:#b0103c;
+  --accent-ink:#fff;
+  --chip:#fbe6ee;
+  --card:#fff;
+  --shadow:rgba(90,20,60,.10);
+  --sun1:#ffd9e6;
+  --sun2:#ffeef3;
+  --ring:#f6b6cd;
+  --bough:#3a1d31;
+  --far:#f8d3e1;
+  --mid:#f6b3cb;
+  --near:#f08db2;
+  --heart:#b0103c;
+  --band:#f4a7c4;
+  --band-card:#fbe1ea;
+  --band-ink:#2a1626;
+  --band-muted:#57304a;
+  --band-accent:#7d0a2c;
+  --foot:#2a1626;
+  --foot-ink:#fbe3ec;
+  --foot-muted:#d7b2c3;
+  --foot-accent:#ff9cbc;
   --display:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=dark]{
+  color-scheme:dark;
+  --bg:#170b14;
+  --bg2:#251223;
+  --proj:#1d0e1a;
+  --ink:#f7e1ea;
+  --muted:#c7a3b6;
+  --line:#3f2439;
+  --accent:#ff8fb2;
+  --accent-ink:#1d0b16;
+  --chip:#3a1a33;
+  --card:#241222;
+  --shadow:rgba(0,0,0,.45);
+  --sun1:#3b2240;
+  --sun2:#2a1730;
+  --ring:#6c3a5d;
+  --bough:#d7a9c0;
+  --far:#5b2f4d;
+  --mid:#c97a9d;
+  --near:#f4a7c4;
+  --heart:#ffe1ea;
+  --band:#33182f;
+  --band-card:#24101f;
+  --band-ink:#f7e1ea;
+  --band-muted:#d2abbf;
+  --band-accent:#ff8fb2;
+  --foot:#2a1226;
+  --foot-ink:#f7e1ea;
+  --foot-muted:#c39fb3;
+  --foot-accent:#ff8fb2;
+}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
@@ -80,9 +110,8 @@ header.scrolled{border-bottom-color:var(--line)}
 .theme:hover{border-color:var(--accent);color:var(--accent);transform:rotate(-20deg)}
 .theme svg{width:20px;height:20px}
 .theme .sun{display:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}
-:root[data-theme=dark] .theme .sun{display:block}
-:root[data-theme=dark] .theme .moon{display:none}
+:root[data-mode=dark] .theme .sun{display:block}
+:root[data-mode=dark] .theme .moon{display:none}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding:clamp(16px,3vw,40px) 0 clamp(48px,6vw,96px)}
@@ -482,12 +511,15 @@ header.scrolled{border-bottom-color:var(--line)}
 
   /* theme */
   const btn = document.querySelector('.theme');
-  let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
-  if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
-  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = () => root.dataset.mode === 'dark';
   const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
   label();
-  btn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {} label(); });
+  btn.addEventListener('click', () => {
+    root.dataset.mode = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('mode', root.dataset.mode); } catch (e) {}
+    label();
+    window.dispatchEvent(new Event('resize'));
+  });
 
   /* header + active nav */
   const header = document.querySelector('header');
