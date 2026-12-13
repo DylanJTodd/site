@@ -12,6 +12,7 @@
     <header>
         <nav>
             <a href="index.html" class="nav-link glitch-text">Home</a>
+            <a href="experience.html" class="nav-link glitch-text">Experience</a>
             <a href="projects.html" class="nav-link glitch-text">Projects</a>
         </nav>
     </header>
@@ -211,6 +212,34 @@
                     <div class="project-links">
                         <a href="https://datalemur.com/sql-game" class="project-link">Play Game</a>
                     </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-categories="ml swe" onclick="toggleProject(this)">
+                <div class="category-badge">
+                    <span class="category-tag ml">Machine Learning</span>
+                    <span class="category-tag swe">Software Engineering</span>
+                </div>
+                <div class="project-header">
+                    <h2 class="project-title">job-digest - LLM-Ranked Job Alerts</h2>
+                </div>
+                <p class="project-preview">
+                    Automated job-alert pipeline that scores postings with an LLM and emails a ranked daily digest...
+                </p>
+                <div class="project-details">
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQLite</span>
+                        <span class="tag">Claude</span>
+                        <span class="tag">LLMs</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                    <p class="project-description">
+                        Personal tool that parses job-alert emails and public remote-job feeds, dedupes them, and applies rule-based filters 
+                        before scoring the remaining postings with Claude. Every weekday morning it emails a ranked digest, and a local review 
+                        app tracks saved, applied and discarded roles and feeds those decisions back into the scorer. Also includes commands 
+                        to check a company's own posting and research a role before applying.
+                    </p>
                 </div>
             </div>
 

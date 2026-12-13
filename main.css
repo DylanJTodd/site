@@ -729,6 +729,82 @@ h1.glitch-text:hover::after {
     box-shadow: 0 5px 15px rgba(255, 179, 217, 0.3);
 }
 
+/* Experience Page */
+.experience-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.experience-card {
+    background: rgba(42, 42, 78, 0.6);
+    border: 1px solid rgba(255, 179, 217, 0.3);
+    border-left: 4px solid #ffb3d9;
+    border-radius: 15px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.experience-card:hover {
+    border-color: #ffb3d9;
+    box-shadow: 0 15px 40px rgba(255, 179, 217, 0.2);
+}
+
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.experience-company {
+    color: #c8a2ff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 0.35rem;
+}
+
+.experience-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    text-align: right;
+}
+
+.experience-dates {
+    color: #ffb3d9;
+    font-weight: 600;
+}
+
+.experience-note {
+    color: #b8b8c8;
+    font-size: 0.85rem;
+}
+
+.experience-points {
+    color: #e8e8e8;
+    line-height: 1.8;
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.experience-points li {
+    margin-bottom: 0.5rem;
+}
+
+.experience-points li::marker {
+    color: #ffb3d9;
+}
+
+.inline-link {
+    color: #ffb3d9;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
     .hero {
@@ -778,5 +854,10 @@ h1.glitch-text:hover::after {
 
     .projects-hero {
         padding: 2rem;
+    }
+
+    .experience-meta {
+        align-items: flex-start;
+        text-align: left;
     }
 }

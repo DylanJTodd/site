@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience - Portfolio</title>
+    <link rel="icon" href="src/portfolioIcon.png">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="nav-link glitch-text">Home</a>
+            <a href="experience.html" class="nav-link glitch-text">Experience</a>
+            <a href="projects.html" class="nav-link glitch-text">Projects</a>
+        </nav>
+    </header>
+
+    <main class="projects-hero">
+        <div class="projects-header">
+            <h1 class="glitch-text" data-text="Experience">Experience</h1>
+            <p>Building environments, tooling and evals for AI agents, and the production software around them</p>
+        </div>
+
+        <div class="experience-container">
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h2 class="project-title">Software Engineer</h2>
+                        <p class="experience-company">Plato</p>
+                    </div>
+                    <div class="experience-meta">
+                        <span class="experience-dates">May 2026 - Nov 2026</span>
+                        <span class="experience-note">Contractor May - Jun 2026; full-time Jul - Nov 2026</span>
+                    </div>
+                </div>
+                <ul class="experience-points">
+                    <li>Built Python workflows that inspected real websites, created interactive replicas, and coordinated human review across a 200+ web app clone portfolio for AI agent testing.</li>
+                    <li>Integrated MCP server startup, tool discovery, and connection checks into app deployment, and built a review console that recorded tool calls and cross-checked API and database behavior.</li>
+                    <li>Built a PostgreSQL-backed reviewer queue with exclusive claims and configurable priorities so reviewers got one app at a time without overlapping work.</li>
+                    <li>Traced repeat bug reports to dropped exploration requests and fixed the pipeline so unresolved requests persisted across build cycles.</li>
+                    <li>Led a three-person external QA team; coordinated assignments, reported release blockers, and turned review findings into engineering priorities.</li>
+                    <li>Built a side-by-side QA process where agents walk the same user stories on the real app and on the clone and compare them step by step, so every defect comes with evidence.</li>
+                </ul>
+                <div class="project-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">MCP</span>
+                    <span class="tag">AI Agents</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">QA &amp; Evals</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h2 class="project-title">Independent Software Consultant</h2>
+                        <p class="experience-company">Dylan Todd Consulting</p>
+                    </div>
+                    <div class="experience-meta">
+                        <span class="experience-dates">Jan 2026 - Present</span>
+                        <span class="experience-note">Project-based</span>
+                    </div>
+                </div>
+                <ul class="experience-points">
+                    <li>Built and maintain an AWS-hosted EV charging credit platform for Canada's Clean Fuel Regulations, with PostgreSQL ingestion and Metabase reporting; now stores about 1.7M sessions from 17 data providers.</li>
+                    <li>Shipped a six-step provider onboarding wizard, dry-run credit recalculation, regulatory report exports, and a dashboard that flags records held for missing data.</li>
+                    <li>Own the full lifecycle as the sole engineer: requirements with the client, data model, nightly ingestion jobs, deployment on EC2 and RDS, and client-facing reporting.</li>
+                </ul>
+                <div class="project-tags">
+                    <span class="tag">AWS</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Metabase</span>
+                    <span class="tag">Data Pipelines</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h2 class="project-title">Bachelor's in Computer Science</h2>
+                        <p class="experience-company">Laurentian University</p>
+                    </div>
+                    <div class="experience-meta">
+                        <span class="experience-dates">May 2026</span>
+                        <span class="experience-note">GPA 4.0</span>
+                    </div>
+                </div>
+                <ul class="experience-points">
+                    <li>Undergraduate thesis on the Self-Identity Knowledge Graph, a neurosymbolic memory system for LLM agents (see <a href="projects.html" class="inline-link">Projects</a>).</li>
+                    <li>Deep Learning Specialization, Coursera (Feb 2024).</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
