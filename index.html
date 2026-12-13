@@ -191,8 +191,8 @@ header.scrolled{border-bottom-color:var(--line)}
 /* contact */
 .contact{position:relative;overflow:hidden;background:var(--foot);color:var(--foot-ink);padding:clamp(96px,11vw,150px) 0 28px;border-top:1px solid var(--line)}
 .contact a{color:var(--foot-accent)}
-.contact .bg{position:absolute;right:-120px;top:28px;width:min(440px,90vw);opacity:.3;pointer-events:none;overflow:visible}
-.contact .bg .bough{stroke:var(--foot-ink);opacity:.5}
+.contact .bg{position:absolute;right:-120px;top:28px;width:min(440px,90vw);opacity:1;pointer-events:none;overflow:visible}
+.contact .bg .bough{stroke:var(--foot-ink);opacity:.9}
 .contact-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:end}
 .contact h2{font-size:clamp(38px,5.4vw,64px)}
 .contact .lede{color:var(--foot-muted)}
@@ -219,7 +219,8 @@ header.scrolled{border-bottom-color:var(--line)}
   .job{grid-template-columns:minmax(0,1fr);gap:14px}
   .meta{position:static}
   .contact-grid{grid-template-columns:minmax(0,1fr)}
-  .contact .bg{opacity:.16;bottom:auto;top:14px;width:80vw}
+  .contact .bg{opacity:.9;bottom:auto;top:10px;right:-70px;width:min(60vw,360px)}
+  .contact{padding-top:clamp(190px,46vw,240px)}
 }
 @media(max-width:640px){
   body{font-size:16px}
