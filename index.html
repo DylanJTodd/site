@@ -283,6 +283,20 @@ header.scrolled{border-bottom-color:var(--line)}
   canvas.petals{display:none}
   .js .rv{opacity:1;transform:none}
 }
+
+/* resume viewer */
+.rdlg{width:min(900px,100vw - 24px);max-width:none;height:min(100dvh - 24px,1220px);max-height:none;padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(20,5,15,.35);overflow:hidden}
+.rdlg[open]{display:flex;flex-direction:column;animation:rin .35s cubic-bezier(.2,.8,.2,1)}
+.rdlg::backdrop{background:rgba(30,10,24,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+@keyframes rin{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.rbar{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 22px;border-bottom:1px solid var(--line)}
+.rbar h2{margin:0 auto 0 0;font:600 22px/1.2 var(--display)}
+.rbar .btn{min-height:42px;padding:0 16px;font-size:15px}
+.rbar .btn.icon{width:42px;padding:0}
+.rbody{flex:1;overflow:auto;background:var(--bg2);padding:20px;overscroll-behavior:contain}
+.rpage{margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 6px 30px var(--shadow);background:#fff}
+.rpage iframe{display:block;width:816px;height:1056px;border:0;transform-origin:0 0;background:#fff}
+@media(max-width:560px){.rdlg{border-radius:18px}.rbar{padding:10px 10px 10px 16px}.rbar h2{font-size:19px}.rbar .dl span{display:none}.rbar .dl{width:42px;padding:0}.rbody{padding:12px}}
 </style>
 </head>
 <body>
@@ -499,6 +513,14 @@ header.scrolled{border-bottom-color:var(--line)}
   </div>
 </footer>
 
+<dialog class="rdlg" id="resumeDlg" aria-labelledby="rdlg-title">
+  <div class="rbar">
+    <h2 id="rdlg-title">Resume</h2>
+    <a class="btn primary dl" href="src/Dylan_Todd_Resume.pdf" download="Dylan_Todd_Resume.pdf" aria-label="Download PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download PDF</span></a>
+    <button class="btn icon" type="button" id="rClose" aria-label="Close resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="rbody"><div class="rpage" id="rPage"><iframe id="rFrame" title="Dylan Todd resume" loading="lazy"></iframe></div></div>
+</dialog>
 <script>
 {
   const NS = 'http://www.w3.org/2000/svg';
@@ -611,8 +633,11 @@ header.scrolled{border-bottom-color:var(--line)}
   });
 
   /* section boughs and footer branch grow with scroll */
-  const expB = grow(document.getElementById('expBough'), { seed: 21, start: [1300, 48, 3.1, 1150, 11, 2], depth: 2, steer: 3.16, fork: .34, droop: .004, bloomW: 4, bloomP: .14, buds: .34, speed: 1.2, box: [-100, 30, 1400, 112], scale: .8 });
-  const projB = grow(document.getElementById('projBough'), { seed: 8, start: [-60, 50, .02, 1050, 10, 2], depth: 2, steer: -.03, fork: .34, droop: .004, bloomW: 4, bloomP: .12, buds: .34, speed: 1.2, box: [-100, 30, 1400, 112], scale: .78 });
+  const expB = grow(document.getElementById('expBough'), { seed: 23, start: [1300, 48, 3.1, 1150, 11, 2], depth: 1, steer: 3.16, fork: .34, droop: .004, bloomW: 4, bloomP: .14, buds: .34, speed: 1.2, box: [-100, 30, 1400, 112], scale: .8 });
+  const projB = grow(document.getElementById('projBough'), { seed: 6, start: [-60, 50, .02, 1050, 10, 2], depth: 1, steer: -.03, fork: .34, droop: .004, bloomW: 4, bloomP: .12, buds: .34, speed: 1.2, box: [-100, 30, 1400, 112], scale: .78 });
+  /* on wide screens keep the section boughs at their drawn size, pinned to their own edge, so they never spread into the text */
+  const fitBoughs = () => { const wide = innerWidth > 1240; document.getElementById('expBough').setAttribute('preserveAspectRatio', wide ? 'xMaxYMin meet' : 'xMidYMin slice'); document.getElementById('projBough').setAttribute('preserveAspectRatio', wide ? 'xMinYMin meet' : 'xMidYMin slice'); };
+  fitBoughs(); addEventListener('resize', fitBoughs);
   const footB = grow(document.getElementById('footBranch'), { seed: 5, start: [600, 30, 2.75, 460, 13, 3], depth: 3, fork: .34, droop: .03, bloomW: 6, bloomP: .22, buds: .2, speed: 1.4, box: [-40, 22, 640, 360], scale: .9 });
 
   /* thesis card: a small knowledge graph, one node in bloom */
@@ -740,6 +765,30 @@ header.scrolled{border-bottom-color:var(--line)}
   petals(document.getElementById('petals'), small ? 10 : 20, document.querySelector('.hero'));
   petals(document.getElementById('bandPetals'), small ? 6 : 12, document.getElementById('experience'));
 }
+
+  /* resume opens on the page, sized like the PDF and scaled to fit */
+  (function () {
+    const dlg = document.getElementById('resumeDlg'), frame = document.getElementById('rFrame'), page = document.getElementById('rPage'), body = dlg.querySelector('.rbody');
+    if (!dlg.showModal) return;
+    let reflowH = 0;
+    const fit = () => {
+      const avail = body.clientWidth - parseFloat(getComputedStyle(body).paddingLeft) * 2;
+      if (avail >= 612) { const k = Math.min(1, avail / 816); frame.style.width = '816px'; frame.style.height = '1056px'; frame.style.transform = `scale(${k})`; page.style.width = 816 * k + 'px'; page.style.height = 1056 * k + 'px'; }
+      else { const h = reflowH || 1400; frame.style.transform = 'none'; frame.style.width = avail + 'px'; frame.style.height = h + 'px'; page.style.width = avail + 'px'; page.style.height = h + 'px'; }
+    };
+    /* on small screens the resume reflows to the screen width, and tells us how tall it came out */
+    addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && e.data.resumeH) { reflowH = +e.data.resumeH; if (dlg.open) fit(); } });
+    document.querySelectorAll('a[href="src/Dylan_Todd_Resume.pdf"]:not([download])').forEach(a => a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      if (!frame.src) frame.src = 'resume.html';
+      dlg.showModal(); document.documentElement.style.overflow = 'hidden'; fit();
+    }));
+    dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+    document.getElementById('rClose').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    addEventListener('resize', () => { if (dlg.open) fit(); });
+  })();
 </script>
 </body>
 </html>
