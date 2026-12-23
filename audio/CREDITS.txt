@@ -1,0 +1,7 @@
+The music and sound effects were made for this site.
+The koto, shamisen, shakuhachi and taiko are played from the FluidR3 GM soundfont:
+
+Copyright (c) 2000-2002, 2008 Frank Wen
+Released under the MIT licence.
+
+"Sakura Sakura" is a traditional Japanese song.
