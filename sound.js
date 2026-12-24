@@ -1,7 +1,7 @@
-/* Sound: koto, shamisen and shakuhachi under each place, and one score cut to the flight. The things you touch are wood, water and leaves,
+/* Sound: koto, shamisen and shakuhachi under each place, and one score cut to the flight. The things you touch are wood and water,
    so they never argue with the music; only the worlds ring, on the music's own five notes: B, C sharp, D, F sharp, G.
    Instruments: FluidR3 GM by Frank Wen, MIT licence. */
-const FIRST = ['flight', 'space', 'world', 'star', 'sun', 'whoosh', 'tok'], THEN = ['lake', 'grow', 'drop', 'leaves', 'sakura'];
+const FIRST = ['flight', 'space', 'world', 'star', 'sun', 'whoosh', 'tok'], THEN = ['lake', 'grow', 'drop', 'bough', 'sakura'];
 export class Sound {
   constructor() { this.on = true; try { this.on = localStorage.getItem('sound') !== 'off'; } catch { } this.b = {}; this.raw = {}; this.last = {}; this.want = null; this.fl = null; }
   /* fetched and unpacked ahead of the first touch, so the first note is on time */
@@ -29,6 +29,6 @@ export class Sound {
   /* seconds the score has been playing, so the picture can keep to it */
   clock() { return this.fl && this.on && this.x.state === 'running' ? this.x.currentTime - this.fl.t - (this.x.outputLatency || 0) : null; }
   play(n, { rate = 1, v = 1, pan = 0, gap = .05, wait = 0 } = {}) { if (!this.x || !this.on || !this.b[n] || document.hidden) return; const T = this.x.currentTime; if (T - (this.last[n] || -9) < gap) return; this.last[n] = T; const s = this.x.createBufferSource(), g = this.x.createGain(); s.buffer = this.b[n]; s.playbackRate.value = rate; g.gain.value = v; s.connect(g); if (this.x.createStereoPanner) { const p = this.x.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); g.connect(p).connect(this.out); } else g.connect(this.out); s.start(T + wait); }
-  /* wood, water, leaves: never quite the same twice */
+  /* wood and water: never quite the same twice */
   tap(n, o = {}) { this.play(n, { ...o, rate: (o.rate || 1) * (.93 + .14 * Math.random()) }); if (o.dip) this.dip(o.dip, .05, .35); }
 }
