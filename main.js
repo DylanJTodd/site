@@ -2,8 +2,8 @@
 import { DATA } from './content.js';
 import { GLYPH, cut } from './glyphs.js';
 import { TXT, Letters } from './letters.js';
-import { Sound } from './sound.js?v=5';
-import { NEB, SKY, EGG, ROCK, RINGED, EARTH, LUNA, GROUND, GND, AIR, grain, box, ROADM, ROADL, RIBS, DUST, DRIFT, BEND, RAIN, CLOUD, GRID, leo, AT, shot, lake, opal } from './bridge.js?v=5';
+import { Sound } from './sound.js?v=6';
+import { NEB, SKY, EGG, ROCK, RINGED, EARTH, LUNA, GROUND, GND, AIR, grain, box, ROADM, ROADL, RIBS, DUST, DRIFT, BEND, RAIN, CLOUD, GRID, leo, AT, shot, lake, opal } from './bridge.js?v=6';
 const S0 = new Sound(); let io = -1, away = false, dir = 1, back = false, ink = 1, lk = null, SH = null, hov = 0, over3 = false; const look = [0, 0];/* the opening's clock: 0 while we wait in space, -1 when it is over */
 const $ = id => document.getElementById(id), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); }, damp = (a, b, r, dt) => mix(a, b, 1 - Math.exp(-dt * r));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, NAMES = ['Projects', 'Experience', 'About', 'Contact'], SUB = ['Seven things I built', 'Work and education', 'Who I am', 'Say hello'];
