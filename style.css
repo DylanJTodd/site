@@ -47,3 +47,5 @@ header a{text-shadow:0 0 10px rgba(10,6,20,.9),0 0 3px rgba(10,6,20,.8)}@media(m
 #snd{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;margin:0 -11px}#snd:hover{color:var(--bone)}#snd .x{display:none}#snd.off .x{display:inline}#snd.off .w{display:none}@media(max-width:480px){header p{gap:16px}#home{font-size:19px}}
 @media(max-height:640px) and (min-aspect-ratio:1/1){.space:not(.list) #hello{bottom:clamp(20px,6vh,40px)}.space:not(.list) #hello h1{font-size:clamp(44px,min(8vw,15vh),96px)}.space:not(.list) #hello p{margin-top:10px}.space #hint{margin-top:12px}}
 .list :is(#snd,#earth,#skip,#again){display:none!important}
+
+#view{opacity:0;transition:opacity .7s}.on #view{opacity:1}#hello h1{transition:color .5s}
