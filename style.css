@@ -49,3 +49,5 @@ header a{text-shadow:0 0 10px rgba(10,6,20,.9),0 0 3px rgba(10,6,20,.8)}@media(m
 .list :is(#snd,#earth,#skip,#again){display:none!important}
 
 #view{opacity:0;transition:opacity .7s}.on #view{opacity:1}#hello h1{transition:color .5s}
+
+#list article>img{width:104px;height:104px;border-radius:50%;object-fit:cover;margin-bottom:12px}
